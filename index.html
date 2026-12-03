@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>Myanmar Typer</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Myanmar Typer","short_name":"MyanTyper","start_url":".","display":"standalone","background_color":"%230f172a","theme_color":"%230f172a"}'>
+<style>
+body{font-family:"Noto Sans Myanmar",sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px;display:flex;justify-content:center}
+.app{width:100%;max-width:700px;background:#1e293b;padding:20px;border-radius:16px}
+h1{margin:0 0 4px}.sub{color:#94a3b8;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#0f172a;padding:10px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.sentence{background:#0f172a;padding:14px;border-radius:10px;font-size:20px;line-height:1.8;min-height:80px;margin-bottom:10px}
+.c{color:#22c55e}.w{color:#ef4444;text-decoration:underline}
+textarea{width:100%;min-height:110px;font-size:19px;padding:12px;border-radius:10px;border:2px solid #334155;background:#0f172a;color:#e2e8f0;box-sizing:border-box}
+button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#38bdf8;color:#0f172a;font-weight:bold}
+.r{margin-top:10px;padding:10px;border-radius:10px;background:#0f172a}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>Myanmar Typer</h1>
+<p class="sub">Offline မြန်မာစာ ရိုက်လေ့ကျင့်ရန်</p>
+<div class="stats">
+<div class="stat">အချိန်<b id="t">0s</b></div>
+<div class="stat">WPM<b id="w">0</b></div>
+<div class="stat">အမှား<b id="e">0</b></div>
+</div>
+<div class="sentence" id="s"></div>
+<textarea id="i" placeholder="ဒီမှာ ရိုက်ပါ..."></textarea>
+<button onclick="newS()">စာအသစ်</button>
+<div class="r" id="r">စာရိုက်ပြီးရင် ရလဒ်ပေါ်လာမယ်။</div>
+</div>
+<script>
+const a=["မြန်မာနိုင်ငံသည် အရှေ့တောင်အာရှတွင် တည်ရှိသည်။","ကွန်ပျူတာရိုက်ခြင်းသည် လေ့ကျင့်မှုဖြင့် တိုးတက်လာသည်။","နေ့စဉ် စာရိုက်လေ့ကျင့်ခြင်းဖြင့် အမြန်နှုန်းကောင်းလာမည်။","မှန်ကန်သော လက်ကိုင်နည်းဖြင့် ရိုက်ရန် အရေးကြီးသည်။","ယနေ့ သင်၏ ရိုက်နှုန်းကို မြှင့်တင်နိုင်ပါသည်။","အမှားများကို မကြောက်ဘဲ ဆက်လက်လေ့ကျင့်ပါ။","စာရိုက်ခြင်းသည် အလုပ်တွင် အသုံးဝင်သော စွမ်းရည်ဖြစ်သည်။","တစ်နေ့လျှင် ၁၀ မိနစ် လေ့ကျင့်ပါက တိုးတက်မှုမြန်သည်။"];
+const s=document.getElementById("s"),i=document.getElementById("i"),t=document.getElementById("t"),w=document.getElementById("w"),e=document.getElementById("e"),r=document.getElementById("r");
+let c,st,tm,er;
+const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function newS(){c=a[Math.floor(Math.random()*a.length)];s.textContent=c;i.value="";er=0;e.textContent=0;w.textContent=0;t.textContent="0s";r.textContent="စာရိုက်ပြီးရင် ရလဒ်ပေါ်လာမယ်။";st=null;clearInterval(tm);i.focus()}
+function start(){if(st)return;st=Date.now();tm=setInterval(()=>{t.textContent=Math.floor((Date.now()-st)/1000)+"s";wpm()},1000)}
+function wpm(){if(!st)return;const m=(Date.now()-st)/60000,x=i.value.trim().split(/\s+/).filter(Boolean).length;w.textContent=m>0?Math.round(x/m):0}
+i.oninput=()=>{start();const v=i.value;let h="";er=0;
+for(let n=0;n<c.length;n++){if(n<v.length){h+=v[n]===c[n]?`<span class="c">${esc(c[n])}</span>`:`<span class="w">${esc(c[n])}</span>`;if(v[n]!==c[n])er++}else h+=esc(c[n])}
+s.innerHTML=h;e.textContent=er;wpm();
+if(v===c){clearInterval(tm);const m=(Date.now()-st)/60000,x=c.trim().split(/\s+/).length,acc=Math.max(0,Math.round((c.length-er)/c.length*100));r.innerHTML=`<b>ပြီးပါပြီ!</b> WPM: <b>${Math.round(x/m)}</b> | အမှား: <b>${er}</b> | တိကျမှု: <b>${acc}%</b>`}};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+newS();
+</script>
+</body>
+  </html>
