@@ -2,6 +2,7 @@
   "id": "./",
   "name": "Myanmar Typer",
   "short_name": "MM Typer",
+  "description": "Offline မြန်မာစာ ရိုက်လေ့ကျင့်ရန် app",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -12,4 +13,5 @@
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
+}
 }
